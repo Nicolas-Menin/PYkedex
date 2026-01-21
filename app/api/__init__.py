@@ -1,0 +1,1 @@
+from api.api import obtener_imagen_pkmn,obtener_informacion_pkmn,obtener_sonido_pkmn
