@@ -7,7 +7,7 @@ from pygame import mixer
 
 def obtener_imagen_pkmn(url):
     """Realiza un pedido HTTP GET a la URL indicada para obtener la imagen de un Pokémon."""
-    pedido = requests.get(url,timeout=2)
+    pedido = requests.get(url,timeout=5)
 
     if pedido.status_code == 200:
         imagen = Image.open(io.BytesIO(pedido.content))
@@ -19,6 +19,7 @@ def obtener_imagen_pkmn(url):
 def obtener_informacion_pkmn(url):
     """Realiza un pedido HTTP GET a la URL indicada para obtener información de un Pokémon."""
     pedido = requests.get(url,timeout=5)
+
 
     if pedido.status_code == 200:
         datos = pedido.json()

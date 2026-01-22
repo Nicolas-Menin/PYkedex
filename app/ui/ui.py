@@ -72,6 +72,16 @@ class App(ctk.CTk):
         self.tipo_pokemon_etiqueta.place(x=200,y=650)
 
 
+        self.lupa_etiqueta = ctk.CTkLabel(self,
+                                        text="",
+                                        width=0,
+                                        height=0,
+                                        fg_color="#d7bbf2",
+                                        image=self.imagenes_ui[11]
+                                        )
+        self.lupa_etiqueta.place(x=240,y=560)
+
+
 
 
         ### BOTONES
@@ -116,20 +126,45 @@ class App(ctk.CTk):
         self.boton_sonido.place(x=332,y=717)
         self.botones_hover(self.boton_sonido,self.imagenes_ui[7],self.imagenes_ui[8])
 
+        self.boton_buscar = ctk.CTkButton(self,
+                                          image=self.imagenes_ui[9],
+                                          width=0,
+                                          height=0,
+                                          border_width=0,
+                                          text="",
+                                          corner_radius=0,
+                                          fg_color="#cc58ce",
+                                          bg_color="#cc58ce",
+                                          hover_color="#9a269c",
+                                          command=self.buscar_pokemon)
+
+        self.boton_buscar.place(x=520,y=550)
+        self.botones_hover(self.boton_buscar,self.imagenes_ui[9],self.imagenes_ui[10])
+
+        ### BUSCADOR
         self.buscador = ctk.CTkEntry(self,
                                      width=230,
                                      corner_radius= 0,
                                      fg_color="#ffffff",
                                      text_color="#ff4f4f",
                                      font=("PKMN RBYGSC", 10),
-                                     placeholder_text="SEARCH NAME OR ID POKEMON",
+                                     placeholder_text="SEARCH ID POKEMON",
                                      placeholder_text_color="#907fff"
                                      )
-        self.buscador.place(x=280,y= 550)
+        self.buscador.place(x=280,y= 560)
+
         self.obtener_imagen()
         self.obtener_informacion()
 
 
+    def buscar_pokemon(self):
+        """Busca el pokemon segun su ID"""
+        if not isinstance(int(self.buscador.get()),int):
+            return
+
+        self.id_pokemon = self.buscador.get()
+        self.buscador.delete(0,ctk.END)
+        self.establecer_pokemon()
 
     def reproducir_sonido(self):
         """Reproduce sonido de pokemon elegido"""
@@ -146,18 +181,20 @@ class App(ctk.CTk):
             self.id_pokemon -=1
             self.flecha_izquierda.configure(state="activate")
 
+        self.establecer_pokemon()
+
+
+    def establecer_pokemon(self):
+        "Establece los datos del pokemon"
         self.obtener_imagen()
         self.obtener_informacion()
-
-
 
 
     def siguiente_pokemon(self):
         """Incrementa el ID del Pokémon y actualiza la imagen y la información mostrada."""
 
         self.id_pokemon +=1
-        self.obtener_imagen()
-        self.obtener_informacion()
+        self.establecer_pokemon()
 
 
 
@@ -250,9 +287,19 @@ class App(ctk.CTk):
                                           Image.open("app/assets/Sound_hover.png"),
                                           size=(136,68))
 
+        buscar_boton_idle = ctk.CTkImage(Image.open("app/assets/Search_idle.png"),
+                                         Image.open("app/assets/Search_idle.png"),
+                                         size=(123,51))
 
+        buscar_boton_hover = ctk.CTkImage(Image.open("app/assets/Search_hover.png"),
+                                         Image.open("app/assets/Search_hover.png"),
+                                         size=(123,51))
 
-        return fondo_pantalla_imagen,pokedex_frame,pykedex_titulo, flecha_derecha_idle, flecha_derecha_hover,flecha_izquierda_idle,flecha_izquierda_hover,sonido_boton_idle,sonido_boton_hover
+        lupa = ctk.CTkImage(Image.open("app/assets/Lupa.png"),
+                            Image.open("app/assets/Lupa.png"),
+                            size=(27,28))
+
+        return fondo_pantalla_imagen,pokedex_frame,pykedex_titulo, flecha_derecha_idle, flecha_derecha_hover,flecha_izquierda_idle,flecha_izquierda_hover,sonido_boton_idle,sonido_boton_hover,buscar_boton_idle,buscar_boton_hover,lupa
 
 
     def botones_hover(self,btn,idle,hover):
@@ -260,4 +307,3 @@ class App(ctk.CTk):
 
         btn.bind("<Button-1>",lambda e: btn.configure(image=hover))
         btn.bind("<ButtonRelease-1>",lambda e: btn.configure(image=idle))
-
